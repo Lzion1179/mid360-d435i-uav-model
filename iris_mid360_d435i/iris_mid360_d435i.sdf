@@ -1,0 +1,45 @@
+<?xml version="1.0" ?>
+<sdf version="1.5">
+  <model name='iris_mid360_d435i'>
+    <!--导入基本的iris模型-->
+    <include>
+      <uri>model://iris</uri>
+    </include>
+    
+    <!--导入Mid360模型-->
+    <include>
+      <uri>model://Mid360</uri>
+      <pose>0 0 0.05 0 0 0</pose>
+    </include>
+    <joint name="lidar_joint" type="fixed">
+      <child>Mid360::livox_base</child>
+      <parent>iris::base_link</parent>
+      <axis>
+        <xyz>0 0 1</xyz>
+        <limit>
+          <upper>0</upper>
+          <lower>0</lower>
+        </limit>
+      </axis>
+    </joint>
+    
+    <!--导入D435i模型-->
+    <include>
+      <uri>model://D435i</uri>
+      <pose>0.12 0 0.02 1.5708 0 1.5708</pose>
+    </include>
+    
+    <joint name="D435i_joint" type="fixed"> 
+      <child>D435i::camera_link</child>  
+      <parent>iris::base_link</parent>  
+      <axis>
+        <xyz>0 0 0</xyz>
+        <limit>
+          <upper>0</upper>
+          <lower>0</lower>
+        </limit>
+      </axis>
+    </joint>
+
+  </model>
+</sdf>
