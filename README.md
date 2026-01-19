@@ -5,33 +5,29 @@
 ## 1 PX4安装
 ### 1.1 下载PX4源码：  
 ```
-git clone https://github.com/PX4/PX4-Autopilot.git
+git clone -b v1.13.3 https://github.com/PX4/PX4-Autopilot.git --recursive
 ```
-### 1.2 切换版本：
-```
-git checkout -b v1.13.3
-```
-### 1.3 更新子模块
+### 1.2 更新子模块
 ```
 cd PX4-Autopilot/
 git submodule update --init --recursive
 ```
-### 1.4 安装工具链
+### 1.3 安装工具链
 ```
 cd ..
 bash ./PX4-Autopilot/Tools/setup/ubuntu.sh
 ```
-### 1.5 编译PX4源码
+### 1.4 编译PX4源码
 ```
 cd PX4-Autopilot/
 make px4_sitl_default gazebo
 ```
-### 1.6 安装MAVROS
+### 1.5 安装MAVROS
 ```
 sudo apt-get install ros-noetic-mavros ros-noetic-mavros-extras
 sudo /opt/ros/noetic/lib/mavros/install_geographiclib_datasets.sh
 ```
-### 1.7 修改环境变量  
+### 1.6 修改环境变量  
 在主目录的.bashrc文件中添加如下命令，其代表可以运行PX4固件中的launch文件
 ```
 source ~/PX4-Autopilot/Tools/setup_gazebo.bash ~/PX4-Autopilot ~/PX4-Autopilot/build/px4_sitl_default
