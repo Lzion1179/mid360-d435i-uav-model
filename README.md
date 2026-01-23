@@ -106,9 +106,14 @@ echo $GAZEBO_PLUGIN_PATH
 ```
 将`librealsense_gazebo_plugin.so`文件复制到输出的路径下，再把`realsense_ros_gazebo`文件夹复制到`~/PX4-Autopilot/Tools/sitl_gazebo/models`路径下
 
-## 复制launch文件
-把`iris_mid360_d435i.launch`复制到`~/PX4-Autopilot/launch`文件下，运行
+## 4.3 复制launch文件
+把`/launch/iris_mid360_d435i.launch`复制到`~/PX4-Autopilot/launch`文件下，运行
 ```
 roslaunch px4 iris_mid360_d435i.launch
 ```
-即可在gazebo中加载出模型，且有相机和雷达数据传输，可以进一步使用该模型进行仿真
+即可在gazebo中加载出模型，且有相机和雷达数据传输，可以进一步使用该模型进行单机仿真
+
+# 补充 iris_mid360多机仿真
+
+将`iris_mid360`这个文件夹拷贝到`~/PX4-Autopilot/Tools/sitl_gazebo/models`路径下.  
+把`/launch/iris_mid360.launch和multi_uav_mid360.launch`复制到`~/PX4-Autopilot/launch`文件下，即可运行单机和多机的mid360雷达仿真
