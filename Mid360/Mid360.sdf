@@ -38,7 +38,7 @@
         <visualize>1</visualize>
         <update_rate>10</update_rate>
         <always_on>1</always_on>
-        <plugin name='gazebo_ros_laser_controller' filename='liblivox_laser_simulation.so'>
+        <plugin name='gazebo_ros_laser_controller' filename='/home/lzc/livox_ws/devel/lib/liblivox_laser_simulation.so'>
           <ray>
 			  <scan>
 				  <horizontal>
@@ -68,8 +68,8 @@
           <visualize>1</visualize>
           <samples>24000</samples>
           <downsample>1</downsample>
-          <csv_file_name>/home/byy/PX4_Firmware/Tools/sitl_gazebo/models/livox_mid40/scan_mode/mid360.csv</csv_file_name>
-          <ros_topic>/scan</ros_topic>
+          <csv_file_name>/home/lzc/PX4_Autopilot/Tools/sitl_gazebo/models/livox_mid40/scan_mode/mid360.csv</csv_file_name>
+          <ros_topic>livox/lidar</ros_topic>
         </plugin>
         <pose frame=''>-0.005 0.005 0.047 0 -0 0</pose>
       </sensor>
